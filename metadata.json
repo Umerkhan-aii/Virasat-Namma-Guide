@@ -1,0 +1,6 @@
+{
+  "name": "Virasat-Namma Guide",
+  "description": "A smart heritage guide app for Karnataka featuring discovery, QR scanning, and audio storytelling.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

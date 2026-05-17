@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "HeritageSite": {
+      "title": "Heritage Site",
+      "description": "A historical heritage site in Karnataka",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "architecture": { "type": "string" },
+        "legends": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" }
+          }
+        }
+      },
+      "required": ["id", "name", "description"]
+    },
+    "VisitHistory": {
+      "title": "Visit History",
+      "description": "Record of a user visiting a heritage site",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "siteId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "siteId", "timestamp"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "A bookmarked heritage site for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "siteId": { "type": "string" }
+      }
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Extended user information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "kn"] }
+      }
+    }
+  },
+  "firestore": {
+    "/heritageSites/{siteId}": {
+      "schema": "HeritageSite",
+      "description": "Collection of heritage sites"
+    },
+    "/users/{userId}/visits/{visitId}": {
+      "schema": "VisitHistory",
+      "description": "User specific visit history"
+    },
+    "/users/{userId}/favorites/{favId}": {
+      "schema": "Favorite",
+      "description": "User specific favorites"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    }
+  }
+}
